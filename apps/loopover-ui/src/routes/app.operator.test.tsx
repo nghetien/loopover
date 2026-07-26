@@ -472,7 +472,13 @@ const QUALITY_REPORT = {
       mediumConfidence: 3,
       lowConfidence: 2,
       topRepos: [
-        { repoFullName: "acme/one", total: 5, positive: 4, negative: 1, signal: "positive" as const },
+        {
+          repoFullName: "acme/one",
+          total: 5,
+          positive: 4,
+          negative: 1,
+          signal: "positive" as const,
+        },
       ],
     },
     {
@@ -628,9 +634,7 @@ describe("OperatorDashboard copyWeeklyReport (#8700)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Copy weekly report Markdown" }));
 
-    await waitFor(() =>
-      expect(writeText).toHaveBeenCalledWith("# Weekly value report\n\nHello"),
-    );
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith("# Weekly value report\n\nHello"));
     expect(apiFetch).toHaveBeenCalledTimes(1);
     const [url, opts] = apiFetch.mock.calls[0] as [string, { headers: Record<string, string> }];
     expect(url).toBe(
